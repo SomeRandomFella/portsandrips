@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<base
+      href="https://cdn.jsdelivr.net/gh/SomeRandomFella/portsandrips@master/unpack/"
+    />
+  <title>Unpacking</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    #game { position: fixed; inset: 0; }
+    #game canvas { display: block; width: 100% !important; height: 100% !important; image-rendering: pixelated; outline: none; }
+    #splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+      background: #000; color: #f3ead8; font: 600 22px/1.2 system-ui, sans-serif; letter-spacing: .04em;
+      transition: opacity .8s ease; z-index: 1;
+    }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #bar { width: min(320px, 70vw); height: 6px; border-radius: 3px; background: #333; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #f3ead8; transition: width .2s; }
+    #error { color: #ff9a8a; font-weight: 400; font-size: 15px; max-width: 80vw; text-align: center; }
+  </style>
+  <script src="chunk-loader.js"></script>
+  <script src="Build/UnityLoader.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="splash">
+    <div>ported by prismarine</div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="error"></div>
+  </div>
+  <script>
+    var splash = document.getElementById('splash');
+    var gameEl = document.getElementById('game');
+
+    // No browser context menu or page scrolling over the game.
+    gameEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    gameEl.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+
+    prepareUnpackingChunks().then(function () {
+    UnityLoader.instantiate('game', 'Build/build.json', {
+      onProgress: function (instance, progress) {
+        document.getElementById('fill').style.width = Math.round(progress * 100) + '%';
+        if (progress === 1) setTimeout(function () { splash.classList.add('done'); }, 1500);
+      },
+      Module: {
+        onAbort: function (what) { document.getElementById('error').textContent = 'The game stopped: ' + what; }
+      }
+    });
+    }).catch(function (error) {
+      document.getElementById('error').textContent = 'Unable to load game chunks: ' + error.message;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

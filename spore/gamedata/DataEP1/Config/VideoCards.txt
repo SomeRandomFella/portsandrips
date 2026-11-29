@@ -1,0 +1,225 @@
+7800 GTX Quadro" 
+    card 0x0090 "GeForce 7800 GTX"
+    card 0x019e "GeForce 7800" 
+        
+    card 0x02E1 "GeForce 7600 GS"
+    card 0x0390 "GeForce 7600 GS"
+    card 0x0391 "GeForce 7600 GT"
+    card 0x0392 "GeForce 7600 GS"
+    card 0x0394 "GeForce 7600 LE"
+    card 0x039e "GeForce 7600" 
+    card 0x02e0 "GeForce 7600 GT"
+    
+    card 0x016a "GeForce 7300 GS" # 7100
+    card 0x01d0 "GeForce 7300 LE"
+    card 0x01d1 "GeForce 7300 LE"
+    card 0x01d3 "GeForce 7300 SE"
+    card 0x01dd "GeForce 7300 LE"
+    card 0x01de "GeForce 7300"
+    card 0x01df "GeForce 7300 GS"
+    card 0x0393 "GeForce 7300 GT"
+    card 0x0395 "GeForce 7300 GT"
+    card 0x02e2 "GeForce 7300 GT"
+    card 0x053a "GeForce 7300"
+    card 0x053b "GeForce 7300"
+    card 0x053e "GeForce 7300"
+    card 0x07e0 "GeForce 7300"
+    card 0x07e1 "GeForce 7300"
+    card 0x07e2 "GeForce 7300"
+    card 0x07e3 "GeForce 7300"
+    card 0x07e5 "GeForce 7300"
+    card 0x084a "GeForce 7300"
+    card 0x084c "GeForce 7300"
+    card 0x084d "GeForce 7300"
+    
+    #-----------------------------------------
+    # 6x00 (3.0)
+    card 0x0040 "GeForce 6800 Ultra"
+    card 0x0041 "GeForce 6800"
+    card 0x0042 "GeForce 6800 LE"
+    card 0x0043 "GeForce 6800"
+    card 0x0044 "GeForce 6800 XT"
+    card 0x0045 "GeForce 6800 GT"
+    card 0x0046 "GeForce 6800 GT"
+    card 0x0047 "GeForce 6800 GS"
+    card 0x0048 "GeForce 6800 XT"
+    card 0x0049 "GeForce 6800 GL"
+    card 0x004e "GeForce 6800 Quadro"
+    card 0x00F6 "GeForce 6800 GS"
+    card 0x00C0 "GeForce 6800"
+    card 0x00C1 "GeForce 6800"
+    card 0x00C2 "GeForce 6800 LE"
+    card 0x00C3 "GeForce 6800 XT"
+    card 0x00C8 "GeForce 6800 Go"
+    card 0x00C9 "GeForce 6800 Go Ultra"
+    card 0x00CC "GeForce 6800 Go Quadro" 
+    card 0x00CD "GeForce 6800 Quadro" 
+    card 0x00CE "GeForce 6800 Go Quadro" 
+    card 0x00F0 "GeForce 6800 GT"
+    card 0x00F8 "GeForce 6800 Quadro"
+    card 0x00F9 "GeForce 6800"
+    card 0x0211 "GeForce 6800"
+    card 0x0212 "GeForce 6800 LE"
+    card 0x0215 "GeForce 6800 GT"
+    card 0x0218 "GeForce 6800 XT"
+    
+    card 0x00F4 "GeForce 6600 LE"
+    card 0x00F1 "GeForce 6600 GT"
+    card 0x00F2 "GeForce 6600"
+    card 0x0140 "GeForce 6600 GT"
+    card 0x0141 "GeForce 6600"
+    card 0x0142 "GeForce 6600"
+    card 0x0143 "GeForce 6600"
+    card 0x0144 "GeForce 6600 Go"
+    card 0x0145 "GeForce 6600 XL"
+    card 0x0147 "GeForce 6600"
+    card 0x0148 "GeForce 6600 Go"
+    card 0x0149 "GeForce 6600"
+    card 0x014A "GeForce 6600"
+    card 0x014B "GeForce 6600"
+    card 0x014C "GeForce 6600 GL"
+    card 0x014D "GeForce 6600 GL"
+    card 0x014E "GeForce 6600 Quadro"
+        
+    card 0x014F "GeForce 6200"
+    card 0x0160 "GeForce 6200"
+    card 0x0161 "GeForce 6200" # TC
+    card 0x0162 "GeForce 6200" # TC
+    card 0x0163 "GeForce 6200"
+    card 0x0164 "GeForce 6200 Go"
+    card 0x0165 "GeForce 6200 Go"
+    card 0x0167 "GeForce 6200 Go"
+    card 0x0168 "GeForce 6200 Go"
+    card 0x0169 "GeForce 6200 Go"
+    card 0x016B "GeForce 6200 Go"
+    card 0x016C "GeForce 6200 Go"
+    card 0x016D "GeForce 6200 Go"
+    card 0x016E "GeForce 6200 Go"
+    card 0x0220 "GeForce 6200"
+    card 0x0221 "GeForce 6200"
+    card 0x0222 "GeForce 6200"
+    card 0x0228 "GeForce 6200 Go"
+    card 0x00F3 "GeForce 6200"
+    
+    card 0x03D0 "GeForce 6100"
+    card 0x03D1 "GeForce 6100"
+    card 0x03D2 "GeForce 6100"
+    card 0x03D5 "GeForce 6100"
+    card 0x0240 "GeForce 6100"
+    card 0x0241 "GeForce 6100"
+    card 0x0242 "GeForce 6100"
+    card 0x0245 "GeForce 6100"
+    
+    
+    #-----------------------------------------
+    # 5x00 (2a)
+    card 0x00fe "GeForce 5950 Quadro"
+    card 0x0333 "GeForce 5950 Ultra"
+    card 0x00ff "GeForce 5900" 
+    card 0x00fb "GeForce 5900"
+    card 0x0332 "GeForce 5900"
+    card 0x0334 "GeForce 5900 ZT"
+    card 0x0338 "GeForce 5900 Quadro"
+    card 0x033f "GeForce 5900 Quadro"
+    card 0x0330 "GeForce 5900 Ultra"
+    card 0x0331 "GeForce 5900"
+    
+    card 0x034c "GeForce 5800 Go Quadro"
+    card 0x0301 "GeForce 5800 Ultra"
+    card 0x0302 "GeForce 5800"
+    
+    card 0x00fa "GeForce 5700"
+    card 0x0341 "GeForce 5700 Ultra"
+    card 0x0342 "GeForce 5700"
+    card 0x0343 "GeForce 5700 LE"
+    card 0x0344 "GeForce 5700 VE"
+    card 0x0345 "GeForce 5700"
+    card 0x0347 "GeForce 5700 Go"
+    card 0x0348 "GeForce 5700 Go"
+    card 0x0349 "GeForce 5700 Pro"
+    card 0x034b "GeForce 5700"
+    card 0x034e "GeForce 5700 Quadro"
+    card 0x034f "GeForce 5700 GL"  
+    
+    # --- identified but unsupported Nvidia cards below this -------------------
+    
+    card 0x0308 "GeForce 5600 Quadro"
+    card 0x0309 "GeForce 5600 Quadro"
+    card 0x030a "GeForce 5600"
+    card 0x0311 "GeForce 5600 Ultra"
+    card 0x0312 "GeForce 5600"
+    card 0x0313 "GeForce 5600"
+    card 0x0314 "GeForce 5600 SE"
+    card 0x0316 "GeForce 5600 Go"
+    card 0x0317 "GeForce 5600 Go Pro"
+    card 0x031a "GeForce 5600 Go"
+    card 0x031b "GeForce 5650 Go"
+    card 0x031c "GeForce 5600 Go Quadro"
+    card 0x031d "GeForce 5600 Go"
+    card 0x031e "GeForce 5600 Go Pro"
+    card 0x031f "GeForce 5600 Go Pro"
+    card 0x0329 "GeForce 5600"
+    card 0x032a "GeForce 5600 GL"
+    card 0x032b "GeForce 5600 Quadro"
+    card 0x032f "GeForce 5600 GL"
+    card 0x0326 "GeForce 5600"
+    
+    card 0x00fc "GeForce 5200"
+    card 0x00fd "GeForce 5200 Quadro"
+    card 0x032c "GeForce 5200 Go"
+    card 0x0320 "GeForce 5200"
+    card 0x0321 "GeForce 5200 Ultra"
+    card 0x0322 "GeForce 5200"
+    card 0x0323 "GeForce 5200 SE"
+    card 0x0324 "GeForce 5200 Go"
+    card 0x0328 "GeForce 5200 Go"
+    card 0x0325 "GeForce 5200 Go"
+    card 0x0327 "GeForce 5200"
+    card 0x032d "GeForce 5200 Go"
+   
+end
+
+#############################################################################
+
+vendor "Intel" 0x8086
+    
+    # intel uses primary/secondary cardid
+    # X3100 series (hwvp 3.0, hwps 3.0, occl, fp targets)
+    card 0x2A02 "GM965"
+    card 0x2A03 "GM965"
+    # need 965GL, G35, G45 
+    
+    # X3000 series (hwvp 3.0, hwps 3.0)
+    card 0x29A2 "G965" 
+    card 0x29A3 "G965"
+    
+    # 950/3000/3100 (swvp 3.0, hwps 2.0)
+    card 0x2772 "945"
+    card 0x2776 "945"
+    card 0x27A2 "945 Mobile"
+    card 0x27A6 "945 Mobile"
+    card 0x2972 "945" # 946
+    card 0x2973 "945" # 946
+    card 0x29B2 "Q35"
+    card 0x29B3 "Q35"
+    card 0x29C2 "G35"
+    card 0x29C3 "G35"
+    card 0x29D2 "Q35"
+    card 0x29D3 "Q35"
+    card 0x2992 "Q35" #"Q965" # avoid mixup with G965
+    card 0x2993 "Q35" #"Q965"
+    
+    # --- identified but unsupported Intel cards below this -------------------
+    
+    # 900 series (swvp 2.0, hwps 2.0)
+    card 0x2582 "915"
+    card 0x2782 "915"
+    card 0x2592 "915 Mobile"
+    card 0x2792 "915 Mobile"
+    
+end
+
+vendor "S3" 0x5333
+    
+end
+
