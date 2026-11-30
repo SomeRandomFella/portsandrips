@@ -1,0 +1,463 @@
+{
+  "imports": [
+    {
+      "module": "env",
+      "name": "sgpu_tex_destroy",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_ready",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_readback",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_blit",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_clear",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_get_now",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_tex_create",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_tex_upload",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_overlay",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_present",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_set_trace",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_has_bc",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_module",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_ring",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_draw",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_pipeline",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "getaddrinfo",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sgpu_init_wait",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "exit",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_webaudio_available",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_webaudio_open",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_webaudio_close",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_webaudio_push",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "httpfs_xhr",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "__asyncjs__httpfs_fetch_range",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "httpfs_order_fetch",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "httpfs_pack_copy",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_date_now",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "__assert_fail",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_gt_exit",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_gt_idle",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "sg_gt_swap",
+      "kind": 0
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_sizes_get",
+      "kind": 0
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "environ_get",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_tzset_js",
+      "kind": 0
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "proc_exit",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_abort_js",
+      "kind": 0
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "clock_time_get",
+      "kind": 0
+    },
+    {
+      "module": "wasi_snapshot_preview1",
+      "name": "random_get",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_err",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_mktime_js",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_localtime_js",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_gmtime_js",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_emscripten_runtime_keepalive_clear",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "__call_sighandler",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_setitimer_js",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_get_heap_max",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_resize_heap",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_preloaded_file_size",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_copy_preloaded_file_data",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_stdin_get_char",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "emscripten_out",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_num_preloaded_files",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_num_preloaded_dirs",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_preloaded_parent_path",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_preloaded_child_path",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_preloaded_path_name",
+      "kind": 0
+    },
+    {
+      "module": "env",
+      "name": "_wasmfs_get_preloaded_file_mode",
+      "kind": 0
+    }
+  ],
+  "exports": [
+    {
+      "name": "memory",
+      "kind": 2,
+      "index": 0
+    },
+    {
+      "name": "__wasm_call_ctors",
+      "kind": 0,
+      "index": 58
+    },
+    {
+      "name": "__indirect_function_table",
+      "kind": 1,
+      "index": 0
+    },
+    {
+      "name": "sg_gt_spin",
+      "kind": 0,
+      "index": 97987
+    },
+    {
+      "name": "fflush",
+      "kind": 0,
+      "index": 98046
+    },
+    {
+      "name": "malloc",
+      "kind": 0,
+      "index": 98339
+    },
+    {
+      "name": "sg_wgpu_debug",
+      "kind": 0,
+      "index": 96554
+    },
+    {
+      "name": "ntohs",
+      "kind": 0,
+      "index": 98163
+    },
+    {
+      "name": "__main_argc_argv",
+      "kind": 0,
+      "index": 97070
+    },
+    {
+      "name": "sg_web_input",
+      "kind": 0,
+      "index": 97370
+    },
+    {
+      "name": "__em_js__httpfs_xhr",
+      "kind": 3,
+      "index": 6
+    },
+    {
+      "name": "__em_js____asyncjs__httpfs_fetch_range",
+      "kind": 3,
+      "index": 7
+    },
+    {
+      "name": "__em_js__httpfs_pack_fetch",
+      "kind": 3,
+      "index": 8
+    },
+    {
+      "name": "__em_js__httpfs_pack_copy",
+      "kind": 3,
+      "index": 9
+    },
+    {
+      "name": "__em_js__httpfs_order_fetch",
+      "kind": 3,
+      "index": 10
+    },
+    {
+      "name": "sg_gt_entry",
+      "kind": 0,
+      "index": 97959
+    },
+    {
+      "name": "emscripten_stack_get_base",
+      "kind": 0,
+      "index": 98372
+    },
+    {
+      "name": "emscripten_stack_get_end",
+      "kind": 0,
+      "index": 98373
+    },
+    {
+      "name": "sg_gt_yield",
+      "kind": 0,
+      "index": 97988
+    },
+    {
+      "name": "__funcs_on_exit",
+      "kind": 0,
+      "index": 98007
+    },
+    {
+      "name": "htonl",
+      "kind": 0,
+      "index": 98697
+    },
+    {
+      "name": "htons",
+      "kind": 0,
+      "index": 98699
+    },
+    {
+      "name": "_emscripten_timeout",
+      "kind": 0,
+      "index": 98234
+    },
+    {
+      "name": "emscripten_stack_init",
+      "kind": 0,
+      "index": 98369
+    },
+    {
+      "name": "emscripten_stack_set_limits",
+      "kind": 0,
+      "index": 98370
+    },
+    {
+      "name": "emscripten_stack_get_free",
+      "kind": 0,
+      "index": 98371
+    },
+    {
+      "name": "_emscripten_stack_restore",
+      "kind": 0,
+      "index": 98694
+    },
+    {
+      "name": "_emscripten_stack_alloc",
+      "kind": 0,
+      "index": 98695
+    },
+    {
+      "name": "emscripten_stack_get_current",
+      "kind": 0,
+      "index": 98696
+    },
+    {
+      "name": "wasmfs_flush",
+      "kind": 0,
+      "index": 98692
+    },
+    {
+      "name": "__start_em_js",
+      "kind": 3,
+      "index": 11
+    },
+    {
+      "name": "__stop_em_js",
+      "kind": 3,
+      "index": 12
+    }
+  ],
+  "memories": [
+    {
+      "flags": 1,
+      "min": 65535,
+      "max": 65535
+    }
+  ]
+}

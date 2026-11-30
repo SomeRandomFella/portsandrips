@@ -1,0 +1,14 @@
+{
+  "size": 131179548,
+  "chunkSize": 19000000,
+  "sha256": "c611bd6b727ce8ac82a9ef6ea8d7438df111546d0c6c5826fba85c8923469b71",
+  "parts": [
+    "spore-file.wasm.part001",
+    "spore-file.wasm.part002",
+    "spore-file.wasm.part003",
+    "spore-file.wasm.part004",
+    "spore-file.wasm.part005",
+    "spore-file.wasm.part006",
+    "spore-file.wasm.part007"
+  ]
+}
