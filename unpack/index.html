@@ -21,7 +21,7 @@
     #fill { width: 0; height: 100%; background: #f3ead8; transition: width .2s; }
     #error { color: #ff9a8a; font-weight: 400; font-size: 15px; max-width: 80vw; text-align: center; }
   </style>
-  <script src="chunk-loader.js"></script>
+  <script src="chunk-loader.js?v=page-loader-1"></script>
   <script src="Build/UnityLoader.js"></script>
 </head>
 <body>
@@ -39,10 +39,12 @@
     gameEl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     gameEl.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
 
-    prepareUnpackingChunks().then(function () {
+    prepareUnpackingChunks(function (progress) {
+      document.getElementById('fill').style.width = Math.round(progress * 65) + '%';
+    }).then(function () {
     UnityLoader.instantiate('game', 'Build/build.json', {
       onProgress: function (instance, progress) {
-        document.getElementById('fill').style.width = Math.round(progress * 100) + '%';
+        document.getElementById('fill').style.width = Math.round(65 + progress * 35) + '%';
         if (progress === 1) setTimeout(function () { splash.classList.add('done'); }, 1500);
       },
       Module: {
