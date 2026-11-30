@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+    <title>Haste</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #unity-canvas { position: absolute; inset: 0; width: 100vw; height: 100vh; background: #000; display: block; outline: none; }
+      #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(60vw, 480px);
+        color: #fff; font: 14px system-ui, sans-serif; text-align: center; }
+      #hint { margin-top: 10px; font-size: 12px; color: #aaa; }
+      #bar { height: 6px; background: #333; border-radius: 3px; overflow: hidden; margin-top: 10px; }
+      #bar-fill { height: 100%; width: 0; background: #ffb52e; transition: width .2s; }
+      #warning { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); color: #000; font: 14px system-ui, sans-serif; }
+      /* Scene-change loading overlay (shown by the game via PortLoading.jslib), ported from the MOMO build.
+         Only transform/opacity animate, which the browser runs off the main thread, so it keeps moving
+         while Unity is blocked loading the next scene. */
+      #port-loading { position: absolute; inset: 0; pointer-events: none; display: none; opacity: 0; z-index: 5; }
+      #port-loading.on { display: block; animation: pl-in .2s ease-out .25s forwards; } /* quick flashes never show it */
+      #port-loading.done { display: block; opacity: 1; transition: opacity .25s ease-in; }
+      #port-loading .bar { position: absolute; left: 6%; right: 6%; bottom: 7%; height: 1.1%; min-height: 5px;
+        background: rgba(0,0,0,.25); border-radius: 999px; overflow: hidden; }
+      #port-loading .fill { width: 100%; height: 100%; background: #ff5fa2; border-radius: 999px;
+        transform-origin: left center; transform: scaleX(0); }
+      #port-loading.on .fill { animation: pl-fill 7s cubic-bezier(.1,.7,.3,1) forwards; }
+      #port-loading.done .fill { transform: scaleX(1); transition: transform .15s ease-out; }
+      #port-loading .cat { position: absolute; right: 3%; bottom: 11%; width: min(13vw, 23vh); aspect-ratio: 1;
+        border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #ff5fa2, 0 4px 14px rgba(0,0,0,.25);
+        animation: pl-spin 1.2s linear infinite; }
+      @keyframes pl-in { to { opacity: 1; } }
+      @keyframes pl-fill { from { transform: scaleX(0); } to { transform: scaleX(.92); } } /* eases toward 92% until done */
+      @keyframes pl-spin { to { transform: rotate(360deg); } }
+    </style>
+  <script>
+      // Only run from the official address. (The game also checks this itself.)
+      window.__wrongHost = location.hostname !== "hastewebport.pages.dev";
+      if (window.__wrongHost) document.addEventListener("DOMContentLoaded", function () {
+        document.body.innerHTML = '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font:20px system-ui,sans-serif;text-align:center">'
+          + 'This game is only available at&nbsp;<a style="color:#ff5fa2" href="https://hastewebport.pages.dev">hastewebport.pages.dev</a></div>';
+      });
+    </script>
+    <script>
+      // Self-heal: if the game fails to load (e.g. a download piece got corrupted in the cache on a flaky
+      // connection), clear the cached pieces and the service worker, then reload once.
+      window.__portHeal = function () {
+        try { if (sessionStorage.getItem("portHealed")) return false; sessionStorage.setItem("portHealed", "1"); } catch (e) { return false; }
+        var jobs = [];
+        if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+        if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+        Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+        return true;
+      };
+    </script>
+    <script>
+      // Split-file support for Cloudflare Pages (see sw.js). Unity starts once the service worker controls the page.
+      window.__swReady = window.__wrongHost ? new Promise(function () {}) // never start the game
+        : ("serviceWorker" in navigator)
+        ? navigator.serviceWorker.register("sw.js").then(function () {
+            if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+            if (navigator.serviceWorker.controller) return;
+            return new Promise(function (res) { navigator.serviceWorker.addEventListener("controllerchange", res, { once: true }); });
+          })
+        : Promise.reject(new Error("This browser doesn't support service workers, which this page needs."));
+    </script>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">Loading Haste… <span id="pct">0%</span><div id="bar"><div id="bar-fill"></div></div><div id="hint">First load downloads the game once. After that it starts from your browser's cache.</div></div>
+    <div id="port-loading"><div class="bar"><div class="fill"></div></div><img class="cat" src="loading-cat.png" alt=""></div>
+    <div id="warning"></div>
+    <script>
+      // Called by the game (PortLoading.jslib): true while a scene loads behind a screen wipe, false after.
+      window.portLoading = (function () {
+        var el = document.getElementById("port-loading"), hideTimer = 0, settle = 0;
+        function finish() {
+          settle = 0;
+          if (getComputedStyle(el).opacity < 0.01) { el.className = ""; return; } // never became visible
+          el.className = "done"; // fill the bar to 100%, then fade out
+          hideTimer = setTimeout(function () {
+            el.style.opacity = "0";
+            hideTimer = setTimeout(function () { el.className = ""; el.style.opacity = ""; }, 260);
+          }, 180);
+        }
+        return function (on) {
+          if (on) {
+            if (settle) { clearTimeout(settle); settle = 0; } // back-to-back loads: keep the same bar going
+            if (el.className === "on") return;
+            clearTimeout(hideTimer);
+            el.className = "";
+            el.style.opacity = "";
+            void el.offsetWidth; // restart the animations from zero
+            el.className = "on";
+          } else if (el.className === "on" && !settle) {
+            settle = setTimeout(finish, 300);
+          }
+        };
+      })();
+      var canvas = document.querySelector("#unity-canvas");
+      // Entering/leaving fullscreen resizes the canvas, which clears it to black until the game has rebuilt its
+      // render buffers and drawn again. Show the loading overlay over that gap instead of a black screen, hide it
+      // once the game has drawn a few frames at the new size, and log how long the switch took.
+      document.addEventListener("fullscreenchange", function () {
+        if (!window.portLoading) return;
+        var w0 = canvas.width, h0 = canvas.height, t0 = performance.now(), resized = false, after = 0, done = false;
+        window.portLoading(true);
+        function finish(why) {
+          if (done) return; done = true;
+          window.portLoading(false);
+          console.warn("[WebPort] fullscreen switch: " + Math.round(performance.now() - t0) + " ms (" + why + ")");
+        }
+        setTimeout(function () { finish("timeout"); }, 10000);
+        (function tick() {
+          if (done) return;
+          if (!resized && (canvas.width !== w0 || canvas.height !== h0)) resized = true;
+          if (resized && ++after >= 3) return finish("drawn");
+          if (!resized && performance.now() - t0 > 1500) return finish("no resize");
+          requestAnimationFrame(tick);
+        })();
+      });
+      // If the GPU runs out of memory the browser drops the WebGL context and the game goes black; say so.
+      canvas.addEventListener("webglcontextlost", function () {
+        unityShowBanner("The graphics card ran out of memory. Reload the page to keep playing (your progress is saved).", "error");
+      });
+      function unityShowBanner(msg, type) {
+        if (type == "error" && window.__portHeal && window.__portHeal()) return; // deploy.mjs: clear cache + reload once
+        var w = document.querySelector("#warning");
+        var div = document.createElement("div");
+        div.textContent = msg;
+        div.style = "padding: 8px 12px; margin-bottom: 4px; background: " + (type == "error" ? "#f55" : "#fd5") + ";";
+        w.appendChild(div);
+        if (type != "error") setTimeout(function () { w.removeChild(div); }, 5000);
+      }
+      // Domain lock (layer 1 of 2; the game's compiled code checks again). Only run on the official host,
+      // its Cloudflare preview subdomains, or localhost for development.
+      (function () {
+        var h = (location.hostname || "").toLowerCase();
+        var ok = h === "hastewebport.pages.dev" || /\.hastewebport\.pages\.dev$/.test(h)
+          || h === "localhost" || /\.localhost$/.test(h) || h === "127.0.0.1" || h === "::1";
+        if (!ok) {
+          document.querySelector("#loading").innerHTML =
+            'This game is only available at <a style="color:#ffb52e" href="https://hastewebport.pages.dev">hastewebport.pages.dev</a>';
+          throw new Error("This build only runs on hastewebport.pages.dev");
+        }
+      })();
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/WebBuild.data.unityweb",
+        frameworkUrl: buildUrl + "/WebBuild.framework.js.unityweb",
+        codeUrl: buildUrl + "/WebBuild.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Landfall",
+        productName: "Haste",
+        productVersion: "release.1.10.b",
+        showBanner: unityShowBanner,
+        cacheControl: function () { return "no-store"; },
+        autoSyncPersistentDataPath: true, // keep save files between visits
+        // Sharp on high-density screens (up to 2x), capped at 2560 px render width. The game's adaptive quality
+        // lowers this at runtime only if the device can't keep up (PortSetRenderScale).
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2, 2560 / Math.max(1, window.innerWidth)),
+      };
+      var script = document.createElement("script");
+      script.src = buildUrl + "/WebBuild.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (p) {
+          document.querySelector("#bar-fill").style.width = 100 * p + "%";
+          document.querySelector("#pct").textContent = Math.round(100 * p) + "%";
+        }).then(function () {
+          document.querySelector("#loading").style.display = "none";
+          try { sessionStorage.removeItem("portHealed"); } catch (e) {}
+          canvas.focus();
+        }).catch(function (message) { if (!(window.__portHeal && window.__portHeal())) alert(message); });
+      };
+      window.__swReady.then(function () { document.body.appendChild(script); }, function (e) { alert(e.message); });
+    </script>
+  </body>
+</html>
