@@ -362,5 +362,201 @@
         "size": 1971520
       }
     ]
+  },
+  "Build/WebBuild.data.unityweb.part000": {
+    "size": 20971520,
+    "sha256": "928f2eac70a77cf8c1bf244ad0b160ec662a323832a656ddb01c5179dde81e56",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part000.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part000.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part001": {
+    "size": 20971520,
+    "sha256": "3bfc14f9d37388cc6f3f9c37c49254b8974a902f3287c8d66dfc0dab8bc3a7fa",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part001.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part001.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part002": {
+    "size": 20971520,
+    "sha256": "a1250dbb11b1fe9907926d0a4c3329050df36c7b25dd326b491b7d7402ead2d2",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part002.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part002.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part003": {
+    "size": 20971520,
+    "sha256": "8594d66dd0e30e890810e18101671d4ededd195497c0084dacd569727fdd286a",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part003.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part003.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part004": {
+    "size": 20971520,
+    "sha256": "29716ca45dc56376dcb1ee45c262f578772dbcf1172fb1799c42e2a9eeed51d8",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part004.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part004.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part005": {
+    "size": 20971520,
+    "sha256": "c5ecbeb9c3a52d8230804cc1dda305866ceffa5e86d82adab667277c3e211a6e",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part005.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part005.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part006": {
+    "size": 20971520,
+    "sha256": "05e9ce504f89b660db61de5bcec62954650da9f33a545fce1f2b8e28927baed1",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part006.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part006.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part007": {
+    "size": 20971520,
+    "sha256": "559a32aa52d4806f42a6791b7898d361e8aa967a69145656b70aa13d564db33a",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part007.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part007.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part008": {
+    "size": 20971520,
+    "sha256": "d4bc6bf78e9b6e7de659aad9c8bbadc61b1cd3402d0cea2cc2a579473a705617",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part008.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part008.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part009": {
+    "size": 20971520,
+    "sha256": "522c6c8e5cdedab1da284f73ba40abe2c895543a27fdbc9771cb7d0ebe7f20df",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part009.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part009.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part010": {
+    "size": 20971520,
+    "sha256": "c4bba3ccf339a94d2206e1475cdc8820205a8241256b2aaff978f98a67b9e1de",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part010.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part010.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part011": {
+    "size": 20971520,
+    "sha256": "65b7796c35b1538441da42113537457556fd24d4f6db7ebf1cec94411217150c",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part011.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part011.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part012": {
+    "size": 20971520,
+    "sha256": "dd696b5ca66ab8dcc7c2571013eb14b167659bdb79ea660ee552ca2dcc104336",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part012.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part012.chunk002",
+        "size": 1971520
+      }
+    ]
+  },
+  "Build/WebBuild.data.unityweb.part013": {
+    "size": 20971520,
+    "sha256": "5146176fede6e405a24f582560556bf300b0c429cd22d8d033ab0f859dfc4d08",
+    "parts": [
+      {
+        "url": "Build/WebBuild.data.unityweb.part013.chunk001",
+        "size": 19000000
+      },
+      {
+        "url": "Build/WebBuild.data.unityweb.part013.chunk002",
+        "size": 1971520
+      }
+    ]
   }
 }
